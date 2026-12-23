@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "availableSecrets": [],
+  "receipts": {
+    "workflowRun": {
+      "passed": true,
+      "status": "complete",
+      "ref": "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24",
+      "evidenceRef": "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24",
+      "evidenceRefs": [
+        "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24"
+      ]
+    },
+    "evalResult": {
+      "passed": true,
+      "status": "complete",
+      "ref": ".omega\\eval-result.json",
+      "evidenceRef": ".omega\\eval-result.json",
+      "evidenceRefs": [
+        ".omega\\eval-result.json"
+      ]
+    },
+    "simulationResult": {
+      "passed": true,
+      "status": "complete",
+      "ref": ".omega\\simulation-result.json",
+      "evidenceRef": ".omega\\simulation-result.json",
+      "evidenceRefs": [
+        ".omega\\simulation-result.json"
+      ]
+    },
+    "release": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "target-app",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Deliberately flawed demo app the night crew fixes. Separate project, separate Sonar project.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

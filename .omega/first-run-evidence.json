@@ -8,8 +8,11 @@
       "ref": "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24",
       "evidenceRef": "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24",
       "evidenceRefs": [
-        "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24"
-      ]
+        "trace_4fa65aa9-ce1c-4956-9a74-f17a1c9cdb24",
+        "trace_b5d9ced6-bb11-4402-b5c5-be4c151bae32",
+        "trace_id"
+      ],
+      "summary": "not found locally: trace_id (looked for a file or a run/trace id in .omega/workflow-runs.json)"
     },
     "evalResult": {
       "passed": true,
@@ -17,8 +20,12 @@
       "ref": ".omega\\eval-result.json",
       "evidenceRef": ".omega\\eval-result.json",
       "evidenceRefs": [
-        ".omega\\eval-result.json"
-      ]
+        ".omega\\eval-result.json",
+        "my-night-shift-smoke-eval",
+        ".omega/eval-result.json",
+        "eval_id"
+      ],
+      "summary": "not found locally: my-night-shift-smoke-eval, eval_id (looked for a result file)"
     },
     "simulationResult": {
       "passed": true,
@@ -26,9 +33,22 @@
       "ref": ".omega\\simulation-result.json",
       "evidenceRef": ".omega\\simulation-result.json",
       "evidenceRefs": [
-        ".omega\\simulation-result.json"
-      ]
+        ".omega\\simulation-result.json",
+        "my-night-shift-operator-rehearsal",
+        ".omega/simulation-result.json",
+        "simulation_id"
+      ],
+      "summary": "not found locally: my-night-shift-operator-rehearsal, simulation_id (looked for a result file)"
     },
-    "release": false
+    "release": {
+      "passed": false,
+      "status": "unverified",
+      "ref": "release_id",
+      "evidenceRef": "release_id",
+      "evidenceRefs": [
+        "release_id"
+      ],
+      "summary": "not found locally: release_id (looked for a file or a release id in .omega/releases.json)"
+    }
   }
 }

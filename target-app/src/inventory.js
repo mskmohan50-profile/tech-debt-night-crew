@@ -1,15 +1,7 @@
-/**
- * Stock handling. Seeded SonarQube issues:
- *  - empty catch block (S108)
- *  - dead store: `reserve` is never used
- */
+/** Subtract sold units, preserving stock when the sold count is missing. */
 export function stockDelta(current, sold) {
-  let reserve = 0; // unused: dead store
-  try {
-    return current - sold - (reserve + 0);
-  } catch (error) {
-  }
-  return current;
+  if (sold === undefined) return current;
+  return current - sold;
 }
 
 export function inStock(count) {

@@ -1,0 +1,54 @@
+name: Tests and SonarQube
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  night-crew:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: night-crew/package-lock.json
+      - run: npm ci
+        working-directory: night-crew
+      - run: npm test
+        working-directory: night-crew
+      - name: Scan night-crew and enforce its quality gate
+        uses: sonarsource/sonarqube-scan-action@v4
+        with:
+          projectBaseDir: night-crew
+          args: -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  target-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: target-app/package-lock.json
+      - run: npm ci
+        working-directory: target-app
+      - run: npm run test:coverage
+        working-directory: target-app
+      - name: Scan target-app and enforce its quality gate
+        uses: sonarsource/sonarqube-scan-action@v4
+        with:
+          projectBaseDir: target-app
+          args: -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

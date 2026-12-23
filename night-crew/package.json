@@ -6,7 +6,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node scheduler.js --now",
-    "test": "c8 --reporter=lcov --reporter=text --reporter=json-summary node --test test/",
+    "test": "c8 --reporter=lcov --reporter=text --reporter=json-summary --include=\"agents/**/*.js\" --include=\"lib/**/*.js\" --check-coverage --lines 80 node --test",
     "verify-log": "node scripts/verify-log.js"
   },
   "dependencies": {

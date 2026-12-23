@@ -3,7 +3,7 @@
  * time, total hours, number of steps, resume events. Exits with an error
  * if the run did not last six hours.
  */
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 

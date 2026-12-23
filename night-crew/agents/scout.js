@@ -1,6 +1,6 @@
 import { fetchOpenIssues } from "../lib/sonar.js";
 
-export const DEFAULT_MAX_ISSUES_PER_NIGHT = 15;
+export const DEFAULT_MAX_ISSUES_PER_NIGHT = 12;
 
 export function maxIssuesPerNight(env = process.env) {
   const raw = env.MAX_ISSUES_PER_NIGHT;

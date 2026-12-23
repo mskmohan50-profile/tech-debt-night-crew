@@ -6,6 +6,10 @@
   "description": "Deliberately flawed demo app the night crew fixes. Separate project, separate Sonar project.",
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test",
+    "test:coverage": "c8 --reporter=lcov --reporter=text --reporter=json-summary node --test"
+  },
+  "devDependencies": {
+    "c8": "^10.1.2"
   }
 }

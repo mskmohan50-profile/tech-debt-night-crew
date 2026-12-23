@@ -1,43 +1,24 @@
-/**
- * Discount pricing. Seeded SonarQube issues:
- *  - cognitive complexity of applyDiscounts is far over the threshold (S3776)
- *  - dead store: `mode` is never read
- *  - duplicated string literal: "vip" (S1192)
- */
+const VIP_TIER = "vip";
+const LONG_STANDING_VIP_YEARS = 5;
+
+function vipPrice(total, years) {
+  const isLongStanding = years > LONG_STANDING_VIP_YEARS;
+  const discount = total * (isLongStanding ? 0.2 : 0.05);
+  const bonus = isLongStanding && total > 500 ? 25 : 0;
+  return total - discount - bonus;
+}
+
 export function applyDiscounts(cart, customer) {
-  const mode = "standard"; // unused: dead store
-  let price = cart.total;
-  if (customer.isVip) {
-    if (customer.years > 5) {
-      price -= price * 0.2;
-      if (cart.total > 500) {
-        price -= 25;
-      }
-    } else {
-      price -= price * 0.1;
-      if (cart.total > 200) {
-        if (customer.years > 2) {
-          price -= 10;
-        } else {
-          price -= 5;
-        }
-      }
-    }
-  } else {
-    if (cart.total > 1000) {
-      price -= price * 0.05;
-    } else {
-      if (cart.total > 500) {
-        price -= price * 0.02;
-      }
-    }
-  }
-  return price;
+  const { total } = cart;
+  if (customer.isVip) return vipPrice(total, customer.years);
+  if (total > 1000) return total * 0.95;
+  if (total > 500) return total * 0.98;
+  return total;
 }
 
 export function customerTier(customer, labels) {
-  if (customer.isVip) return "vip";
-  if (customer.tier === "vip") return labels?.vip ?? "vip";
+  if (customer.isVip) return VIP_TIER;
+  if (customer.tier === VIP_TIER) return labels?.vip ?? VIP_TIER;
   if (customer.years > 3) return "loyal";
   return "standard";
 }

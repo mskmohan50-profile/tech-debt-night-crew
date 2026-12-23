@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, readFileSync, copyFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   scheduleFromEnv, nextNightlyStart, runNight, settledCount, realTimers
@@ -183,4 +185,22 @@ test("verify-log handles a missing runs dir", () => {
   const missing = join(tmpdir(), "nightcrew-missing-dir");
   assert.deepEqual(summarizeRuns(missing), []);
   assert.equal(verify([]).ok, false);
+});
+
+test("verify-log executable reports when no six-hour evidence exists", () => {
+  const projectDir = mkdtempSync(join(tmpdir(), "nightcrew-verify-cli-"));
+  const scriptDir = join(projectDir, "scripts");
+  mkdirSync(scriptDir, { recursive: true });
+  mkdirSync(join(projectDir, "runs"));
+  const source = fileURLToPath(new URL("../scripts/verify-log.js", import.meta.url));
+  const script = join(scriptDir, "verify-log.js");
+  copyFileSync(source, script);
+  try {
+    const result = spawnSync(process.execPath, [script], { cwd: projectDir, encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /total hours: 0\.00/);
+    assert.match(result.stderr, /under 6 hours/);
+  } finally {
+    rmSync(projectDir, { recursive: true, force: true });
+  }
 });
